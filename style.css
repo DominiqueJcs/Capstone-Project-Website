@@ -1,3 +1,5 @@
+
+/* ENTIRE WEBSITE */
 * {
     margin: 0;
     padding: 0;
@@ -14,15 +16,14 @@ body {
     color: #333;
 }
 
+/* COLORS */
 :root {
     --ssu-blue: #002855;
     --ssu-orange: #EE7624;
     --light-gray: #f5f5f5;
 }
 
-
 /* HEADER */
-
 .header {
     min-height: 100vh;
     width: 100%;
@@ -32,15 +33,12 @@ body {
             rgba(0, 40, 85, 0.75)
         ),
         url("capstoneimages/Image 12.jpg");
-
     background-position: center;
     background-size: cover;
     position: relative;
 }
 
-
 /* NAVIGATION */
-
 nav {
     display: flex;
     padding: 2% 6%;
@@ -54,9 +52,7 @@ nav img {
     width: 150px;
 }
 
-
 /* NAVIGATION LINKS */
-
 .nav-links {
     position: fixed;
     top: 0;
@@ -92,9 +88,7 @@ nav img {
     color: var(--ssu-orange);
 }
 
-
 /* MOBILE MENU */
-
 #menu-toggle {
     display: none;
 }
@@ -116,9 +110,7 @@ nav img {
     margin-bottom: 25px;
 }
 
-
 /* HEADER TEXT */
-
 .text-box {
     width: 90%;
     color: white;
@@ -146,9 +138,7 @@ nav img {
     color: white;
 }
 
-
 /* HEADER BUTTON */
-
 .hero-btn {
     display: inline-block;
     text-decoration: none;
@@ -166,9 +156,7 @@ nav img {
     background: var(--ssu-orange);
 }
 
-
 /* QUICK ACCESS LINKS */
-
 .quick-links {
     display: flex;
     justify-content: center;
@@ -178,9 +166,7 @@ nav img {
     padding: 0 20px;
 }
 
-
 /* QUICK ACCESS BUTTONS */
-
 .quick-btn {
     display: flex;
     justify-content: center;
@@ -200,15 +186,9 @@ nav img {
     transition: 0.3s;
 }
 
-
-/* BUTTON ICONS */
-
 .quick-btn i {
     font-size: 20px;
 }
-
-
-/* BUTTON HOVER */
 
 .quick-btn:hover,
 .quick-btn:focus-visible {
@@ -217,9 +197,7 @@ nav img {
     color: white;
 }
 
-
 /* FIND A RESOURCE */
-
 .search-section {
     width: 80%;
     margin: 50px auto;
@@ -241,9 +219,7 @@ nav img {
     margin-bottom: 25px;
 }
 
-
 /* SEARCH BOX */
-
 .search-box {
     width: 80%;
     max-width: 650px;
@@ -251,16 +227,30 @@ nav img {
     display: flex;
 }
 
-.search-box input {
+/* SEARCH INPUT CONTAINER */
+.search-input-wrap {
+    position: relative;
     flex: 1;
     min-width: 0;
+}
+
+/* SEARCH INPUT */
+.search-box input {
+    width: 100%;
     padding: 15px;
     border: none;
     outline: none;
     font-size: 14px;
     border-radius: 5px 0 0 5px;
+    background: white;
+    color: #222;
 }
 
+.search-box input:focus-visible {
+    outline: 2px solid var(--ssu-orange);
+}
+
+/* SEARCH BUTTON */
 .search-box button {
     padding: 15px 25px;
     border: none;
@@ -275,9 +265,122 @@ nav img {
     background-color: #d95f12;
 }
 
+/* SEARCH SUGGESTIONS */
+.search-suggestions {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    width: 100%;
+    background: white;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    max-height: 320px;
+    overflow-y: auto;
+    text-align: left;
+    z-index: 100;
+}
+
+/* EACH SEARCH RESULT */
+.search-suggestion {
+    display: block;
+    padding: 12px 15px;
+    color: var(--ssu-blue);
+    text-decoration: none;
+    font-size: 14px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.search-suggestion:last-child {
+    border-bottom: none;
+}
+
+.search-suggestion:hover,
+.search-suggestion:focus {
+    background-color: #fff0e5;
+    color: var(--ssu-blue);
+}
+
+/* SEARCH MESSAGE */
+.search-section .search-message {
+    color: white;
+    font-size: 13px;
+    margin: 15px 0 0;
+}
+
+.search-message:empty {
+    display: none;
+}
+
+/* LOADING MESSAGE */
+.search-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+/* HIDE SEARCH ELEMENTS */
+.search-loading[hidden],
+.search-suggestions[hidden] {
+    display: none;
+}
+
+/* LOADING CIRCLE */
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: var(--ssu-orange);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+/* SPINNING ANIMATION */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* SEARCHED RESOURCE HIGHLIGHT */
+.resource-col:target,
+.campus-col:target {
+    outline: 4px solid var(--ssu-orange);
+    outline-offset: 5px;
+    scroll-margin-top: 30px;
+}
+
+.resource-col:target .resource-text p {
+    display: block;
+}
+
+.resource-col:target .resource-layer {
+    background: rgba(0, 40, 85, 0.45);
+}
+
+.campus-col:target .layer {
+    background: rgba(238, 118, 36, 0.78);
+}
+
+.campus-col:target .layer h3 {
+    bottom: 48%;
+    opacity: 1;
+}
+
+.campus-col:target .layer p {
+    bottom: 27%;
+    opacity: 1;
+}
 
 /* STUDENT RESOURCES */
-
 .resources {
     width: 80%;
     margin: auto;
@@ -298,9 +401,7 @@ nav img {
     padding: 10px;
 }
 
-
 /* ROW */
-
 .row {
     display: flex;
     justify-content: space-between;
@@ -309,9 +410,7 @@ nav img {
     margin-bottom: 25px;
 }
 
-
 /* MAIN RESOURCE CARDS */
-
 .resource-col {
     flex: 1;
     height: 300px;
@@ -322,9 +421,7 @@ nav img {
     cursor: pointer;
 }
 
-
 /* RESOURCE LINKS */
-
 .resource-link {
     display: block;
     width: 100%;
@@ -332,9 +429,7 @@ nav img {
     text-decoration: none;
 }
 
-
 /* RESOURCE IMAGES */
-
 .resource-col img {
     width: 100%;
     height: 100%;
@@ -347,9 +442,7 @@ nav img {
     transform: scale(1.05);
 }
 
-
 /* RESOURCE HOVER LAYER */
-
 .resource-layer {
     background: transparent;
     height: 100%;
@@ -365,9 +458,7 @@ nav img {
     background: rgba(0, 40, 85, 0.45);
 }
 
-
 /* RESOURCE TEXT */
-
 .resource-text {
     width: 100%;
     position: absolute;
@@ -398,9 +489,7 @@ nav img {
     display: none;
 }
 
-
 /* RESOURCE HOVER */
-
 .resource-col:hover .resource-text p,
 .resource-col:focus-within .resource-text p {
     display: block;
@@ -410,9 +499,7 @@ nav img {
     bottom: 0;
 }
 
-
 /* ADDITIONAL RESOURCES */
-
 .additional-resources {
     width: 80%;
     margin: auto;
@@ -433,9 +520,7 @@ nav img {
     padding: 10px;
 }
 
-
 /* ADDITIONAL RESOURCE CARDS */
-
 .campus-col {
     flex-basis: 32%;
     border-radius: 10px;
@@ -451,9 +536,7 @@ nav img {
     display: block;
 }
 
-
 /* ADDITIONAL RESOURCE LAYER */
-
 .layer {
     background: transparent;
     height: 100%;
@@ -468,9 +551,7 @@ nav img {
     background: rgba(238, 118, 36, 0.78);
 }
 
-
 /* ADDITIONAL RESOURCE TEXT */
-
 .layer h3 {
     width: 100%;
     font-weight: 500;
@@ -507,9 +588,7 @@ nav img {
     opacity: 1;
 }
 
-
 /* STUDENT SURVEY */
-
 .survey {
     width: 100%;
     margin-top: 50px;
@@ -537,9 +616,7 @@ nav img {
     margin-top: 5px;
 }
 
-
 /* LOCATION */
-
 .location {
     width: 80%;
     margin: auto;
@@ -559,9 +636,7 @@ nav img {
     padding: 10px;
 }
 
-
 /* MAP */
-
 .map {
     width: 100%;
     margin-top: 30px;
@@ -573,9 +648,7 @@ nav img {
     border: 0;
 }
 
-
 /* FOOTER */
-
 footer {
     width: 100%;
     background: var(--light-gray);
@@ -585,9 +658,7 @@ footer {
     border-bottom: 5px solid var(--ssu-orange);
 }
 
-
 /* FOOTER TOP */
-
 .footer-top {
     display: flex;
     align-items: center;
@@ -595,18 +666,14 @@ footer {
     padding-bottom: 30px;
 }
 
-
 /* UNIVERSITY LOGO */
-
 .footer-logo img {
     width: 130px;
     height: auto;
     display: block;
 }
 
-
 /* CONTACT INFORMATION */
-
 .footer-address p {
     color: #555;
     font-size: 13px;
@@ -614,9 +681,7 @@ footer {
     margin: 0;
 }
 
-
 /* CAMPUS LINKS */
-
 .footer-sublinks {
     display: flex;
     gap: 20px;
@@ -629,9 +694,7 @@ footer {
     text-decoration: underline;
 }
 
-
 /* SOCIAL MEDIA */
-
 .footer-social {
     display: flex;
     gap: 20px;
@@ -648,9 +711,7 @@ footer {
     color: var(--ssu-orange);
 }
 
-
 /* FOOTER BOTTOM */
-
 .footer-bottom {
     display: flex;
     justify-content: space-between;
@@ -660,9 +721,7 @@ footer {
     padding: 25px 0;
 }
 
-
 /* STUDENT LINKS */
-
 .footer-links {
     display: flex;
     gap: 25px;
@@ -680,22 +739,17 @@ footer {
     color: var(--ssu-orange);
 }
 
-
 /* COPYRIGHT */
-
 .footer-copyright p {
     color: #666;
     font-size: 11px;
     margin: 0;
 }
 
-
 /* MOBILE DESIGN */
-
 @media (max-width: 700px) {
 
     /* HEADER */
-
     .header {
         min-height: 80vh;
     }
@@ -713,9 +767,7 @@ footer {
         margin-bottom: 25px;
     }
 
-
     /* QUICK ACCESS */
-
     .quick-links {
         gap: 10px;
         margin: 25px auto;
@@ -734,9 +786,7 @@ footer {
         font-size: 18px;
     }
 
-
     /* SEARCH */
-
     .search-section {
         width: 90%;
         padding: 40px 20px;
@@ -763,18 +813,18 @@ footer {
         border-radius: 5px;
     }
 
+    .search-suggestions {
+        top: calc(100% - 5px);
+    }
 
     /* SECTION HEADINGS */
-
     .resources h1,
     .additional-resources h1,
     .location h1 {
         font-size: 28px;
     }
 
-
     /* ROWS */
-
     .row {
         flex-direction: column;
         margin-bottom: 0;
@@ -786,9 +836,7 @@ footer {
         width: 90%;
     }
 
-
     /* STUDENT RESOURCES */
-
     .resource-col {
         width: 100%;
         height: 280px;
@@ -815,9 +863,7 @@ footer {
         background: rgba(0, 40, 85, 0.15);
     }
 
-
     /* ADDITIONAL RESOURCES */
-
     .campus-col {
         margin-bottom: 25px;
     }
@@ -834,9 +880,7 @@ footer {
         font-size: 11px;
     }
 
-
     /* SURVEY */
-
     .survey {
         padding: 55px 20px;
     }
@@ -850,9 +894,7 @@ footer {
         font-size: 13px;
     }
 
-
     /* LOCATION */
-
     .location {
         padding: 50px 0;
     }
@@ -861,9 +903,7 @@ footer {
         height: 350px;
     }
 
-
     /* FOOTER */
-
     footer {
         padding: 35px 20px 0;
     }
@@ -894,5 +934,15 @@ footer {
     .footer-links a {
         font-size: 11px;
     }
+}
 
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .spinner {
+        animation: none;
+    }
 }
