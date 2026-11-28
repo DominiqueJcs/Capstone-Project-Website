@@ -1,26 +1,32 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <!-- BASIC PAGE INFORMATION -->
+    <!-- PAGE INFORMATION -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- PAGE TITLE -->
     <title>Savannah State Student Resource Hub</title>
 
     <!-- GOOGLE FONT -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+          rel="stylesheet">
 
     <!-- FONT AWESOME -->
     <link rel="stylesheet"
-        href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+          href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
 
     <!-- CSS -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- SEARCH LIBRARY -->
+    <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.1.0" defer></script>
+
+    <!-- JAVASCRIPT -->
+    <script src="search.js" defer></script>
 </head>
 
 <body>
@@ -54,7 +60,6 @@
                 </ul>
 
             </div>
-
         </nav>
 
         <!-- MAIN HEADER TEXT -->
@@ -69,7 +74,6 @@
                 all in one place.
             </p>
 
-            <!-- FIND A RESOURCE BUTTON -->
             <a href="#search" class="hero-btn">FIND A RESOURCE</a>
 
         </div>
@@ -82,26 +86,26 @@
 
         <!-- D2L -->
         <a href="https://savstate.view.usg.edu/d2l/login"
-            class="quick-btn"
-            target="_blank"
-            rel="noopener noreferrer">
+           class="quick-btn"
+           target="_blank"
+           rel="noopener noreferrer">
             <i class="fa fa-laptop"></i>
             D2L
         </a>
 
         <!-- PAWS PORTAL -->
         <a href="https://savannahstate.edu/registrar/paws/"
-            class="quick-btn"
-            target="_blank"
-            rel="noopener noreferrer">
+           class="quick-btn"
+           target="_blank"
+           rel="noopener noreferrer">
             PAWS PORTAL
         </a>
 
         <!-- SCHOLARSHIPS -->
         <a href="https://savannahstate.edu/bursar/scholarships/"
-            class="quick-btn"
-            target="_blank"
-            rel="noopener noreferrer">
+           class="quick-btn"
+           target="_blank"
+           rel="noopener noreferrer">
             SCHOLARSHIPS
         </a>
 
@@ -113,19 +117,45 @@
 
         <h1>FIND A RESOURCE</h1>
 
-        <p>
-            Looking for something at Savannah State? Start here.
-        </p>
+        <p>Looking for something at Savannah State? Start here.</p>
 
-        <!-- SEARCH BOX -->
-        <div class="search-box">
+        <!-- SEARCH FORM -->
+        <form class="search-box" id="resource-search-form"
+              autocomplete="off" role="search">
 
-            <!-- SEARCH FUNCTIONALITY -->
-            <input type="text" placeholder="I'm looking for...">
+            <div class="search-input-wrap">
 
-            <button type="button">SEARCH</button>
+                <!-- SEARCH INPUT -->
+                <input type="search"
+                       id="resource-search"
+                       placeholder="I'm looking for..."
+                       aria-label="Search campus resources">
+
+                <!-- SEARCH SUGGESTIONS -->
+                <div id="search-suggestions"
+                     class="search-suggestions"
+                     hidden>
+                </div>
+
+            </div>
+
+            <!-- SEARCH BUTTON -->
+            <button type="submit">SEARCH</button>
+
+        </form>
+
+        <!-- LOADING MESSAGE -->
+        <div id="search-loading" class="search-loading"
+             role="status" hidden>
+
+            <span class="spinner"></span>
+            Searching for resources...
 
         </div>
+
+        <!-- SEARCH MESSAGE -->
+        <p id="search-message" class="search-message"
+           role="status"></p>
 
     </section>
 
@@ -136,28 +166,26 @@
         <h1>STUDENT RESOURCES</h1>
 
         <p>
-            Explore some of the most important resources available to Savannah State students.
+            Explore some of the most important resources available
+            to Savannah State students.
         </p>
 
         <!-- FIRST ROW -->
         <div class="row">
 
             <!-- ACADEMIC SUPPORT -->
-            <div class="resource-col">
+            <div class="resource-col" id="academic-support">
 
-                <!-- ACADEMIC SUPPORT LINK -->
                 <a href="https://savannahstate.edu/student-success/center-for-student-success/academic-support/"
-                    class="resource-link"
-                    target="_blank"
-                    rel="noopener noreferrer">
+                   class="resource-link"
+                   target="_blank"
+                   rel="noopener noreferrer">
 
-                    <!-- IMAGE -->
-                    <img src="capstoneimages/Image 5.jpg" alt="Academic Support">
+                    <img src="capstoneimages/Image 5.jpg"
+                         alt="Academic Support">
 
-                    <!-- HOVER LAYER -->
                     <div class="resource-layer">
 
-                        <!-- RESOURCE INFORMATION -->
                         <div class="resource-text">
 
                             <h3>ACADEMIC SUPPORT</h3>
@@ -179,21 +207,18 @@
 
 
             <!-- FINANCIAL AID & BILLING -->
-            <div class="resource-col">
+            <div class="resource-col" id="financial-aid-billing">
 
-                <!-- FINANCIAL AID LINK -->
                 <a href="https://savannahstate.edu/financial-aid/"
-                    class="resource-link"
-                    target="_blank"
-                    rel="noopener noreferrer">
+                   class="resource-link"
+                   target="_blank"
+                   rel="noopener noreferrer">
 
-                    <!-- IMAGE -->
-                    <img src="capstoneimages/Image 4.jpg" alt="Financial Aid and Billing">
+                    <img src="capstoneimages/Image 4.jpg"
+                         alt="Financial Aid and Billing">
 
-                    <!-- HOVER LAYER -->
                     <div class="resource-layer">
 
-                        <!-- RESOURCE INFORMATION -->
                         <div class="resource-text">
 
                             <h3>FINANCIAL AID &amp; BILLING</h3>
@@ -216,21 +241,18 @@
 
 
             <!-- CAREER DEVELOPMENT -->
-            <div class="resource-col">
+            <div class="resource-col" id="career-development">
 
-                <!-- CAREER DEVELOPMENT LINK -->
                 <a href="https://savannahstate.edu/career-services/"
-                    class="resource-link"
-                    target="_blank"
-                    rel="noopener noreferrer">
+                   class="resource-link"
+                   target="_blank"
+                   rel="noopener noreferrer">
 
-                    <!-- IMAGE -->
-                    <img src="capstoneimages/Image 1.jpg" alt="Career Development">
+                    <img src="capstoneimages/Image 1.jpg"
+                         alt="Career Development">
 
-                    <!-- HOVER LAYER -->
                     <div class="resource-layer">
 
-                        <!-- RESOURCE INFORMATION -->
                         <div class="resource-text">
 
                             <h3>CAREER DEVELOPMENT</h3>
@@ -258,21 +280,18 @@
         <div class="row">
 
             <!-- CAMPUS LIFE -->
-            <div class="resource-col">
+            <div class="resource-col" id="campus-life">
 
-                <!-- CAMPUS LIFE LINK -->
                 <a href="https://savannahstate.edu/campus-life/"
-                    class="resource-link"
-                    target="_blank"
-                    rel="noopener noreferrer">
+                   class="resource-link"
+                   target="_blank"
+                   rel="noopener noreferrer">
 
-                    <!-- IMAGE -->
-                    <img src="capstoneimages/Image 7.jpg" alt="Campus Life">
+                    <img src="capstoneimages/Image 7.jpg"
+                         alt="Campus Life">
 
-                    <!-- HOVER LAYER -->
                     <div class="resource-layer">
 
-                        <!-- RESOURCE INFORMATION -->
                         <div class="resource-text">
 
                             <h3>CAMPUS LIFE</h3>
@@ -295,21 +314,18 @@
 
 
             <!-- STUDENT SERVICES -->
-            <div class="resource-col">
+            <div class="resource-col" id="student-services">
 
-                <!-- STUDENT SERVICES LINK -->
                 <a href="https://savannahstate.edu/student-services/"
-                    class="resource-link"
-                    target="_blank"
-                    rel="noopener noreferrer">
+                   class="resource-link"
+                   target="_blank"
+                   rel="noopener noreferrer">
 
-                    <!-- IMAGE -->
-                    <img src="capstoneimages/Image 11.jpg" alt="Student Services">
+                    <img src="capstoneimages/Image 11.jpg"
+                         alt="Student Services">
 
-                    <!-- HOVER LAYER -->
                     <div class="resource-layer">
 
-                        <!-- RESOURCE INFORMATION -->
                         <div class="resource-text">
 
                             <h3>STUDENT SERVICES</h3>
@@ -332,21 +348,18 @@
 
 
             <!-- ATHLETICS -->
-            <div class="resource-col">
+            <div class="resource-col" id="athletics">
 
-                <!-- ATHLETICS LINK -->
                 <a href="https://ssuathletics.com/"
-                    class="resource-link"
-                    target="_blank"
-                    rel="noopener noreferrer">
+                   class="resource-link"
+                   target="_blank"
+                   rel="noopener noreferrer">
 
-                    <!-- IMAGE -->
-                    <img src="capstoneimages/Image 10.jpg" alt="Athletics">
+                    <img src="capstoneimages/Image 10.jpg"
+                         alt="Athletics">
 
-                    <!-- HOVER LAYER -->
                     <div class="resource-layer">
 
-                        <!-- RESOURCE INFORMATION -->
                         <div class="resource-text">
 
                             <h3>ATHLETICS</h3>
@@ -384,14 +397,13 @@
         <div class="row">
 
             <!-- TIMES / LOCATIONS -->
-            <div class="campus-col">
+            <div class="campus-col" id="times-locations">
 
                 <a href="times-location.html"
-                    class="campus-link"
-                    target="_blank"
-                    rel="noopener noreferrer">
+                   class="campus-link">
 
-                    <img src="capstoneimages/Image.jpg" alt="Times and Locations">
+                    <img src="capstoneimages/Image.jpg"
+                         alt="Times and Locations">
 
                     <div class="layer">
 
@@ -410,14 +422,15 @@
 
 
             <!-- CALENDAR -->
-            <div class="campus-col">
+            <div class="campus-col" id="calendar">
 
                 <a href="https://savannahstate.edu/academic-affairs/calendars/"
-                    class="campus-link"
-                    target="_blank"
-                    rel="noopener noreferrer">
+                   class="campus-link"
+                   target="_blank"
+                   rel="noopener noreferrer">
 
-                    <img src="capstoneimages/Image 9.jpg" alt="Campus Calendar">
+                    <img src="capstoneimages/Image 9.jpg"
+                         alt="Campus Calendar">
 
                     <div class="layer">
 
@@ -436,14 +449,15 @@
 
 
             <!-- TECHNOLOGY -->
-            <div class="campus-col">
+            <div class="campus-col" id="technology">
 
                 <a href="https://savannahstate.edu/information-technology/"
-                    class="campus-link"
-                    target="_blank"
-                    rel="noopener noreferrer">
+                   class="campus-link"
+                   target="_blank"
+                   rel="noopener noreferrer">
 
-                    <img src="capstoneimages/Image 2.jpg" alt="Technology Resources">
+                    <img src="capstoneimages/Image 2.jpg"
+                         alt="Technology Resources">
 
                     <div class="layer">
 
@@ -476,11 +490,10 @@
             like to see made easier to find.
         </p>
 
-        <!-- SURVEY LINK -->
         <a href="https://forms.gle/aEXQV6WZ9AZuHG9Q9"
-            class="hero-btn survey-btn"
-            target="_blank"
-            rel="noopener noreferrer">
+           class="hero-btn survey-btn"
+           target="_blank"
+           rel="noopener noreferrer">
             TAKE THE SURVEY
         </a>
 
@@ -492,16 +505,14 @@
 
         <h1>LOCATION</h1>
 
-        <p>
-            Find Savannah State University on the map.
-        </p>
+        <p>Find Savannah State University on the map.</p>
 
-        <!-- GOOGLE MAP -->
         <div class="map">
 
             <iframe
                 src="https://www.google.com/maps?q=Savannah%20State%20University&output=embed"
-                allowfullscreen=""
+                title="Savannah State University Map"
+                allowfullscreen
                 loading="lazy">
             </iframe>
 
@@ -518,8 +529,10 @@
 
             <!-- UNIVERSITY LOGO -->
             <div class="footer-logo">
+
                 <img src="capstoneimages/savannah_state_logo-400.webp"
-                    alt="Savannah State University">
+                     alt="Savannah State University">
+
             </div>
 
             <!-- CONTACT INFORMATION -->
@@ -535,35 +548,42 @@
                 <div class="footer-sublinks">
 
                     <a href="https://futuretiger.savannahstate.edu/portal/admisevents"
-                        target="_blank"
-                        rel="noopener noreferrer">Plan A Visit</a>
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Plan A Visit
+                    </a>
 
                     <a href="https://savannahstate.edu/wp-content/uploads/2025/07/ssu_campus-map-colored-digital.pdf"
-                        target="_blank"
-                        rel="noopener noreferrer">Campus Map</a>
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Campus Map
+                    </a>
 
                 </div>
 
             </div>
 
-            
-        <!-- SOCIAL MEDIA -->
-        <div class="footer-social">
-            <a href="https://www.facebook.com/savannahstate" aria-label="Facebook">
-                <i class="fa fa-facebook"></i>
-            </a>
+            <!-- SOCIAL MEDIA -->
+            <div class="footer-social">
 
-            <a href="https://x.com/savannahstate" aria-label="Twitter">
-                <i class="fa fa-twitter"></i>
-            </a>
+                <a href="https://www.facebook.com/savannahstate"
+                   aria-label="Facebook">
+                    <i class="fa fa-facebook"></i>
+                </a>
 
-            <a href="https://www.instagram.com/savannahstate/" aria-label="Instagram">
-                <i class="fa fa-instagram"></i>
-            </a>
+                <a href="https://x.com/savannahstate"
+                   aria-label="Twitter">
+                    <i class="fa fa-twitter"></i>
+                </a>
 
-            <a href="https://www.linkedin.com/school/savannah-state-university/" aria-label="LinkedIn">
-                <i class="fa fa-linkedin"></i>
-                
+                <a href="https://www.instagram.com/savannahstate/"
+                   aria-label="Instagram">
+                    <i class="fa fa-instagram"></i>
+                </a>
+
+                <a href="https://www.linkedin.com/school/savannah-state-university/"
+                   aria-label="LinkedIn">
+                    <i class="fa fa-linkedin"></i>
                 </a>
 
             </div>
@@ -577,28 +597,28 @@
             <!-- STUDENT LINKS -->
             <div class="footer-links">
 
-                <!-- D2L -->
                 <a href="https://savstate.view.usg.edu/d2l/login"
-                    target="_blank"
-                    rel="noopener noreferrer">D2L</a>
+                   target="_blank"
+                   rel="noopener noreferrer">D2L</a>
 
-                <!-- PAWS PORTAL -->
                 <a href="https://savannahstate.edu/registrar/paws/"
-                    target="_blank"
-                    rel="noopener noreferrer">PAWS PORTAL</a>
+                   target="_blank"
+                   rel="noopener noreferrer">PAWS PORTAL</a>
 
-                <!-- SCHOLARSHIPS -->
                 <a href="https://savannahstate.edu/bursar/scholarships/"
-                    target="_blank"
-                    rel="noopener noreferrer">SCHOLARSHIPS</a>
+                   target="_blank"
+                   rel="noopener noreferrer">SCHOLARSHIPS</a>
 
             </div>
 
             <!-- COPYRIGHT -->
             <div class="footer-copyright">
+
                 <p>
-                    Savannah State University — Senior Design Capstone Project &copy; 2026
+                    Savannah State University — Senior Design Capstone Project
+                    &copy; 2026
                 </p>
+
             </div>
 
         </div>
@@ -607,4 +627,3 @@
 
 </body>
 </html>
-
