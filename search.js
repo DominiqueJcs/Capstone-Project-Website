@@ -83,6 +83,12 @@ const resources = [
         link: "#technology"
     },
 
+    {
+        name: "Campus Map",
+        keywords: "map campus buildings directions",
+        link: "https://savannahstate.edu/wp-content/uploads/2025/07/ssu_campus-map-colored-digital.pdf"
+    },
+
 
     /* CAMPUS DIRECTORY */
 
@@ -199,59 +205,139 @@ const suggestions = document.getElementById("search-suggestions");
 const loading = document.getElementById("search-loading");
 const message = document.getElementById("search-message");
 
+const ssuWebsite = "https://savannahstate.edu/";
+
 let timer;
 let loadingTimer;
 
 
-/* FUZZY SEARCH */
+/* COMMON SEARCH WORDS */
 
-let fuse = null;
+const commonWords = [
+    "a", "an", "the", "is", "of", "for",
+    "to", "where", "how", "can", "i",
+    "find", "my", "at", "in", "and"
+];
 
-if (typeof Fuse !== "undefined") {
 
-    fuse = new Fuse(resources, {
-        keys: ["name", "keywords"],
-        threshold: 0.4,
-        ignoreLocation: true
-    });
+/* SEARCH WORDS */
+
+function getWords(text) {
+
+    return text.toLowerCase()
+        .replace(/[^a-z0-9\s]/g, " ")
+        .split(/\s+/)
+        .filter(function(word) {
+
+            return word !== "" && !commonWords.includes(word);
+
+        });
 
 }
 
 
 /* FIND MATCHING RESOURCES */
 
-function findResources(text) {
+function findResources(text, predictive) {
 
-    text = text.toLowerCase().trim();
+    const searchWords = getWords(text);
+    const results = [];
 
-    if (text === "") {
-        return [];
+    if (searchWords.length === 0) {
+        return results;
     }
 
-    /* SEARCH WITH SPELLING CORRECTION */
+    for (let resource of resources) {
 
-    if (fuse !== null) {
+        const resourceWords = getWords(
+            resource.name + " " + resource.keywords
+        );
 
-        const matches = fuse.search(text);
-        const results = [];
+        let score = 0;
+        let matched = true;
 
-        for (let match of matches) {
-            results.push(match.item);
+        /* CHECK EACH SEARCH WORD */
+
+        for (let word of searchWords) {
+
+            /* EXACT WORD MATCH */
+
+            if (resourceWords.includes(word)) {
+
+                score += 3;
+
+            }
+
+            /* PREDICTIVE MATCH */
+
+            else if (
+                predictive &&
+                resourceWords.some(function(item) {
+                    return item.startsWith(word);
+                })
+            ) {
+
+                score += 2;
+
+            }
+
+            /* MISSPELLED WORD MATCH */
+
+            else if (
+                typeof Fuse !== "undefined" &&
+                word.length >= 4
+            ) {
+
+                const similarWords = new Fuse(resourceWords, {
+                    threshold: 0.3,
+                    ignoreLocation: false,
+                    distance: 0
+                });
+
+                const matches = similarWords.search(word);
+
+                if (matches.length > 0) {
+
+                    score += 1;
+
+                } else {
+
+                    matched = false;
+                    break;
+
+                }
+
+            } else {
+
+                matched = false;
+                break;
+
+            }
+
         }
 
-        return results;
+        /* ONLY KEEP COMPLETE MATCHES */
+
+        if (matched) {
+
+            results.push({
+                resource: resource,
+                score: score
+            });
+
+        }
 
     }
 
-    /* BACKUP SEARCH */
+    /* PUT THE BEST MATCHES FIRST */
 
-    return resources.filter(function(resource) {
+    results.sort(function(a, b) {
 
-        const words = resource.name + " " + resource.keywords;
-
-        return words.toLowerCase().includes(text);
+        return b.score - a.score;
 
     });
+
+    return results;
 
 }
 
@@ -272,9 +358,32 @@ function clearSearch() {
 }
 
 
+/* NO MATCHING RESOURCES */
+
+function showNoResults() {
+
+    message.textContent =
+        "No matching resources found on this website. ";
+
+    const link = document.createElement("a");
+
+    link.textContent = "Visit Savannah State University";
+    link.href = ssuWebsite;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    link.style.color = "white";
+    link.style.textDecoration = "underline";
+    link.style.fontWeight = "bold";
+
+    message.appendChild(link);
+
+}
+
+
 /* DISPLAY SEARCH RESULTS */
 
-function showResults() {
+function showResults(predictive) {
 
     clearSearch();
 
@@ -284,22 +393,22 @@ function showResults() {
         return;
     }
 
-    const results = findResources(text);
+    const results = findResources(text, predictive);
 
     /* NO RESULTS */
 
     if (results.length === 0) {
 
-        message.textContent = "No resources found. Try another keyword.";
-
+        showNoResults();
         return;
 
     }
 
     /* DISPLAY FIRST SEVEN RESULTS */
 
-    for (let resource of results.slice(0, 7)) {
+    for (let result of results.slice(0, 7)) {
 
+        const resource = result.resource;
         const link = document.createElement("a");
 
         link.textContent = resource.name;
@@ -340,7 +449,7 @@ input.addEventListener("input", function() {
         return;
     }
 
-    /* SHOW LOADING MESSAGE */
+    /* LOADING MESSAGE */
 
     loadingTimer = setTimeout(function() {
 
@@ -348,9 +457,13 @@ input.addEventListener("input", function() {
 
     }, 150);
 
-    /* DISPLAY SEARCH RESULTS */
+    /* PREDICTIVE SEARCH */
 
-    timer = setTimeout(showResults, 250);
+    timer = setTimeout(function() {
+
+        showResults(true);
+
+    }, 250);
 
 });
 
@@ -368,32 +481,51 @@ form.addEventListener("submit", function(event) {
     if (text === "") {
 
         message.textContent = "Please enter a resource.";
-
         return;
 
     }
 
-    const results = findResources(text);
+    const results = findResources(text, false);
+
+    /* NO MATCHING RESOURCES */
 
     if (results.length === 0) {
 
-        message.textContent = "No resources found.";
-
+        showNoResults();
         return;
 
     }
 
-    /* OPEN BEST MATCH */
+    const bestMatch = results[0];
+    const searchWords = getWords(text);
 
-    const link = results[0].link;
+    /* CHECK FOR ONE EXACT MATCH */
 
-    if (link.startsWith("https://")) {
+    if (
+        results.length === 1 &&
+        bestMatch.score === searchWords.length * 3
+    ) {
 
-        window.open(link, "_blank", "noopener,noreferrer");
+        const link = bestMatch.resource.link;
+
+        if (link.startsWith("https://")) {
+
+            window.open(link, "_blank", "noopener,noreferrer");
+
+        } else {
+
+            window.location.href = link;
+
+        }
 
     } else {
 
-        window.location.href = link;
+        /* LET THE STUDENT CHOOSE A RESULT */
+
+        showResults(false);
+
+        message.textContent =
+            "Select the resource you are looking for.";
 
     }
 
@@ -408,12 +540,13 @@ form.addEventListener("keydown", function(event) {
 
         clearSearch();
         input.focus();
-
         return;
 
     }
 
-    const links = Array.from(suggestions.querySelectorAll("a"));
+    const links = Array.from(
+        suggestions.querySelectorAll("a")
+    );
 
     if (suggestions.hidden || links.length === 0) {
         return;
@@ -454,7 +587,10 @@ form.addEventListener("keydown", function(event) {
 
 document.addEventListener("click", function(event) {
 
-    if (!form.contains(event.target)) {
+    if (
+        !form.contains(event.target) &&
+        !message.contains(event.target)
+    ) {
 
         clearSearch();
 
@@ -469,7 +605,7 @@ input.addEventListener("click", function() {
 
     if (input.value.trim() !== "") {
 
-        showResults();
+        showResults(true);
 
     }
 
